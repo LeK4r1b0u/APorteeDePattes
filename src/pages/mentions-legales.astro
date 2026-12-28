@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import HeroBanner from '../components/HeroBanner.astro';
+import '../styles/global.css';
+---
+
+<Layout titre="Mentions légales" description="Mentions légales du site A Portée de Pattes — Audrey Chansel, éducatrice canine.">
+  <Fragment slot="header">
+    <Header />
+    <HeroBanner titre="Mentions légales" />
+  </Fragment>
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+
+  <section class="mx-auto max-w-3xl space-y-6 px-4 py-12 text-sm leading-relaxed">
+    <div>
+      <h2 class="text-lg font-semibold text-foret-700">Éditeur du site</h2>
+      <p class="mt-2">
+        A Portée de Pattes — Audrey Chansel, éducatrice canine diplômée d'État
+        (brevet professionnel d'éducateur canin, 2020).
+        Zone d'intervention : Hauts-de-Seine (92) et villes limitrophes.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-lg font-semibold text-foret-700">Hébergement</h2>
+      <p class="mt-2">OVH — 2 rue Kellermann, 59100 Roubaix, France — https://www.ovh.com (à confirmer après souscription).</p>
+    </div>
+    <div>
+      <h2 class="text-lg font-semibold text-foret-700">Données personnelles (RGPD)</h2>
+      <p class="mt-2">
+        Les informations transmises via le formulaire de contact servent uniquement à répondre
+        à votre demande. Elles ne sont ni vendues, ni transmises à des tiers. Vous pouvez
+        demander leur suppression à tout moment via le formulaire.
+      </p>
+    </div>
+    <div>
+      <h2 class="text-lg font-semibold text-foret-700">Propriété intellectuelle</h2>
+      <p class="mt-2">
+        L'ensemble du contenu de ce site (textes, photos, logo) est protégé. Toute reproduction
+        sans autorisation est interdite.
+      </p>
+    </div>
+  </section>
+</Layout>

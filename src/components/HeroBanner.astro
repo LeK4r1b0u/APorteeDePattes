@@ -1,0 +1,38 @@
+---
+interface Props {
+  titre: string;
+  sousTitre?: string;
+}
+const { titre, sousTitre } = Astro.props;
+---
+
+<section
+  id="hero-banner"
+  class="hero-banner relative overflow-hidden bg-foret-600 bg-cover bg-center text-white"
+>
+  <div class="mx-auto max-w-6xl px-4 py-16 text-center md:py-24">
+    <h1 class="text-3xl font-bold drop-shadow-md md:text-5xl">{titre}</h1>
+    {sousTitre && <p class="mx-auto mt-4 max-w-2xl text-lg text-sable-100 drop-shadow-sm">{sousTitre}</p>}
+  </div>
+</section>
+
+<script>
+  // La bannière s'efface progressivement quand on scrolle vers le bas.
+  const banner = document.getElementById('hero-banner');
+  if (banner) {
+    let dernierScroll = window.scrollY;
+    window.addEventListener(
+      'scroll',
+      () => {
+        const scrollActuel = window.scrollY;
+        if (scrollActuel > dernierScroll && scrollActuel > 40) {
+          banner.classList.add('hidden-on-scroll');
+        } else {
+          banner.classList.remove('hidden-on-scroll');
+        }
+        dernierScroll = scrollActuel;
+      },
+      { passive: true }
+    );
+  }
+</script>

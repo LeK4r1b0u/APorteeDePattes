@@ -1,0 +1,54 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import HeroBanner from '../components/HeroBanner.astro';
+import '../styles/global.css';
+---
+
+<Layout titre="Qui suis-je ?" description="Audrey Chansel, éducatrice canine diplômée d'État (brevet professionnel 2020) : parcours, valeurs et approche bienveillante de l'éducation canine.">
+  <Fragment slot="header">
+    <Header />
+    <HeroBanner titre="Qui suis-je ?" sousTitre="Éducatrice canine diplômée d'État, à votre écoute." />
+  </Fragment>
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+
+  <section class="mx-auto max-w-3xl px-4 py-12">
+    <div class="flex flex-col items-start gap-6 md:flex-row">
+      <img
+        src="/images/dsc-0004-scaled.jpg"
+        alt="Audrey Chansel, éducatrice canine, avec un chien"
+        class="h-40 w-40 flex-shrink-0 rounded-full object-cover ring-4 ring-foret-100"
+        width="160"
+        height="160"
+      />
+      <div>
+        <h2 class="text-2xl font-bold text-foret-700">Audrey Chansel</h2>
+        <p class="mt-1 text-sm font-medium text-foret-500">
+          Éducatrice canine diplômée d'État — brevet professionnel (2020)
+        </p>
+        <p class="mt-4 leading-relaxed">
+          Depuis l'obtention de mon brevet professionnel d'éducateur canin en 2020, j'accompagne
+          les chiens et leurs familles dans les Hauts-de-Seine et les villes limitrophes. Mon
+          métier : vous aider à construire une relation de confiance avec votre chien, dans le
+          respect de son bien-être.
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-10 space-y-6 leading-relaxed">
+      <h3 class="text-xl font-semibold text-foret-600">Mes valeurs</h3>
+      <p>
+        Je ne pratique aucun outil ou méthode coercitif. Chaque chien apprend à son rythme :
+        écoute, patience et cohérence sont les clés d'une éducation qui dure.
+      </p>
+      <h3 class="text-xl font-semibold text-foret-600">Mon engagement</h3>
+      <p>
+        Vous proposer un suivi personnalisé, des conseils concrets applicables au quotidien,
+        et des progrès mesurables séance après séance, en binôme avec vous.
+      </p>
+    </div>
+  </section>
+</Layout>

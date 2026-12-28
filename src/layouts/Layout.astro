@@ -1,0 +1,37 @@
+---
+interface Props {
+  titre: string;
+  description?: string;
+}
+const {
+  titre,
+  description = "Éducation canine bienveillante avec Audrey Chansel, éducatrice canine diplômée d'État. Renforcement positif, suivi personnalisé, Hauts-de-Seine (92) et villes limitrophes.",
+} = Astro.props;
+const urlCanonique = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{titre} | A Portée de Pattes</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/jpeg" href="/images/dsc-0004-scaled.jpg" />
+    <link rel="canonical" href={urlCanonique} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="A Portée de Pattes" />
+    <meta property="og:title" content={`${titre} | A Portée de Pattes`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={urlCanonique} />
+    <meta property="og:image" content={new URL('/images/dsc-0004-scaled.jpg', Astro.site)} />
+    <meta property="og:locale" content="fr_FR" />
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <slot name="header" />
+    <main class="flex-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

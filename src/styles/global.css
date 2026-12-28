@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+/* Palette « nature bienveillante » */
+@theme {
+  --color-foret-50: #f3f7f2;
+  --color-foret-100: #e3ecdf;
+  --color-foret-400: #6d9b62;
+  --color-foret-500: #4f7f45;
+  --color-foret-600: #3e6436;
+  --color-foret-700: #32502c;
+  --color-foret-800: #273f23;
+  --color-foret-900: #1d301a;
+  --color-sable-100: #faf6ef;
+  --color-sable-200: #f3ecdd;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-sable-100 text-foret-900 antialiased;
+}
+
+/* Bannière hero : s'efface au scroll (voir HeroBanner.astro) */
+.hero-banner {
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.hero-banner.hidden-on-scroll {
+  opacity: 0;
+  transform: translateY(-100%);
+  pointer-events: none;
+}

@@ -1,0 +1,65 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import HeroBanner from '../components/HeroBanner.astro';
+import '../styles/global.css';
+---
+
+<Layout titre="Éducation canine bienveillante" description="Audrey Chansel, éducatrice canine diplômée d'État : éducation bienveillante par renforcement positif, bilan comportemental et promenades éducatives dans les Hauts-de-Seine (92).">
+  <Fragment slot="header">
+    <Header />
+    <HeroBanner
+      titre="Une relation harmonieuse avec votre chien"
+      sousTitre="Éducation canine bienveillante par le renforcement positif, à domicile dans les Hauts-de-Seine (92) et villes limitrophes."
+    />
+  </Fragment>
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <h2 class="text-2xl font-bold text-foret-700">Mon approche</h2>
+    <p class="mt-4 max-w-3xl leading-relaxed">
+      Je suis <strong>Audrey Chansel</strong>, éducatrice canine diplômée d'État. J'accompagne
+      les propriétaires et leurs chiens avec des méthodes <strong>bienveillantes, basées sur le
+      renforcement positif</strong> : aucune contrainte, aucune violence, uniquement de la
+      cohérence, de la patience et un suivi personnalisé.
+    </p>
+    <div class="mt-8 grid gap-6 md:grid-cols-3">
+      <article class="rounded-xl bg-white p-6 shadow-sm">
+        <h3 class="font-semibold text-foret-600">Bienveillance</h3>
+        <p class="mt-2 text-sm leading-relaxed">
+          Des méthodes respectueuses du chien, de son rythme et de ses émotions.
+        </p>
+      </article>
+      <article class="rounded-xl bg-white p-6 shadow-sm">
+        <h3 class="font-semibold text-foret-600">Renforcement positif</h3>
+        <p class="mt-2 text-sm leading-relaxed">
+          Récompenser les bons comportements pour ancrer des apprentissages durables.
+        </p>
+      </article>
+      <article class="rounded-xl bg-white p-6 shadow-sm">
+        <h3 class="font-semibold text-foret-600">Suivi personnalisé</h3>
+        <p class="mt-2 text-sm leading-relaxed">
+          Un programme adapté à chaque binôme chien/humain et à votre quotidien.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-4 pb-12">
+    <div class="rounded-xl bg-foret-600 px-6 py-8 text-center text-white">
+      <h2 class="text-xl font-semibold">Envie de faire le premier pas ?</h2>
+      <p class="mt-2 text-sable-100">
+        Commencez par un bilan comportemental à domicile, sans engagement.
+      </p>
+      <a
+        href="/contact/"
+        class="mt-4 inline-block rounded-full bg-white px-6 py-3 font-semibold text-foret-700 transition-colors hover:bg-sable-200"
+      >
+        Me contacter
+      </a>
+    </div>
+  </section>
+</Layout>

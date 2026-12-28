@@ -1,0 +1,76 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import HeroBanner from '../components/HeroBanner.astro';
+import '../styles/global.css';
+
+const prestations = [
+  {
+    nom: 'Bilan comportemental',
+    prix: '95 €',
+    description:
+      "Première rencontre à domicile d'environ 2 h : observation du chien dans son environnement, analyse de vos attentes et plan de travail personnalisé.",
+  },
+  {
+    nom: 'Séance d'éducation individuelle',
+    prix: '60 €',
+    description:
+      'Séance à domicile de 1 h environ : travail ciblé sur les points du plan (rappel, marche en laisse, propreté, gestion des émotions…).',
+  },
+  {
+    nom: 'Forfait 5 séances',
+    prix: '300 €',
+    description:
+      'Un programme complet sur 5 séances pour ancrer durablement les apprentissages, avec suivi et ajustements entre les séances.',
+  },
+  {
+    nom: 'Promenade éducative en groupe',
+    prix: '35 €',
+    description:
+      'Promenade en petit groupe pour travailler rappel, sociabilisation et gestion en situation réelle.',
+  },
+  {
+    nom: 'Promenade éducative individuelle',
+    prix: '45 €',
+    description:
+      'Promenade en tête-à-tête avec votre chien : exercices sur mesure et conseils pratiques pendant la balade.',
+  },
+];
+---
+
+<Layout titre="Mes prestations" description="Bilan comportemental (95 €), séance d'éducation (60 €), forfait 5 séances (300 €), promenades éducatives en groupe (35 €) ou individuelles (45 €) — Hauts-de-Seine (92).">
+  <Fragment slot="header">
+    <Header />
+    <HeroBanner titre="Mes prestations" sousTitre="Des prestations adaptées à chaque chien et chaque famille, à domicile (92 et villes limitrophes)." />
+  </Fragment>
+  <Fragment slot="footer">
+    <Footer />
+  </Fragment>
+
+  <section class="mx-auto max-w-6xl px-4 py-12">
+    <ul class="grid gap-6 md:grid-cols-2">
+      {prestations.map((p) => (
+        <li class="flex flex-col rounded-xl bg-white p-6 shadow-sm">
+          <div class="flex items-baseline justify-between gap-4">
+            <h2 class="text-lg font-semibold text-foret-700">{p.nom}</h2>
+            <span class="rounded-full bg-foret-100 px-3 py-1 text-sm font-bold text-foret-700">{p.prix}</span>
+          </div>
+          <p class="mt-3 text-sm leading-relaxed">{p.description}</p>
+        </li>
+      ))}
+    </ul>
+
+    <p class="mt-8 text-sm text-foret-600">
+      Zone d'intervention : Hauts-de-Seine (92) et villes limitrophes. Déplacement inclus.
+    </p>
+    <div class="mt-8 text-center">
+      <a
+        href="/contact/"
+        class="inline-block rounded-full bg-foret-500 px-6 py-3 font-semibold text-white transition-colors hover:bg-foret-600"
+      >
+        Réserver un bilan
+      </a>
+    </div>
+  </section>
+</Layout>

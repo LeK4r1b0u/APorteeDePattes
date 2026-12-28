@@ -1,0 +1,90 @@
+---
+const { pathname } = Astro.url;
+
+const liens = [
+  { href: '/', label: 'Accueil' },
+  { href: '/qui-suis-je/', label: 'Qui suis-je ?' },
+  { href: '/prestations/', label: 'Mes prestations' },
+  { href: '/contact/', label: 'Me contacter' },
+];
+const estActif = (href: string) =>
+  href === '/' ? pathname === '/' : pathname.startsWith(href);
+---
+
+<header class="sticky top-0 z-50 bg-white/95 shadow-md backdrop-blur">
+  <div class="mx-auto flex max-w-6xl flex-col items-center gap-2 px-4 py-3 md:flex-row md:justify-between">
+    <!-- Nav gauche -->
+    <nav aria-label="Navigation principale gauche" class="hidden md:block">
+      <ul class="flex gap-6">
+        {liens.slice(0, 2).map((lien) => (
+          <li>
+            <a
+              href={lien.href}
+              class:list={[
+                'font-medium transition-colors hover:text-foret-500',
+                estActif(lien.href) ? 'text-foret-600 underline decoration-foret-400 underline-offset-4' : 'text-foret-800',
+              ]}
+            >
+              {lien.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <!-- Logo centré -->
+    <a href="/" class="flex items-center" aria-label="A Portée de Pattes — retour à l'accueil">
+      <img
+        src="/images/dsc-0004-scaled.jpg"
+        alt="Logo A Portée de Pattes"
+        class="h-14 w-14 rounded-full object-cover ring-2 ring-foret-400 md:h-16 md:w-16"
+        width="64"
+        height="64"
+      />
+    </a>
+
+    <!-- Nav droite -->
+    <nav aria-label="Navigation principale droite" class="hidden md:block">
+      <ul class="flex items-center gap-6">
+        <li>
+          <a
+            href="/prestations/"
+            class:list={[
+              'font-medium transition-colors hover:text-foret-500',
+              estActif('/prestations/') ? 'text-foret-600 underline decoration-foret-400 underline-offset-4' : 'text-foret-800',
+            ]}
+          >
+            Mes prestations
+          </a>
+        </li>
+        <li>
+          <a
+            href="/contact/"
+            class="rounded-full bg-foret-500 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-foret-600"
+          >
+            Me contacter
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Nav mobile -->
+    <nav aria-label="Navigation mobile" class="md:hidden">
+      <ul class="flex items-center gap-4 text-sm">
+        {liens.map((lien) => (
+          <li>
+            <a
+              href={lien.href}
+              class:list={[
+                'font-medium',
+                estActif(lien.href) ? 'text-foret-600' : 'text-foret-800',
+              ]}
+            >
+              {lien.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
