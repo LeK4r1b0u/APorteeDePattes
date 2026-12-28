@@ -10,8 +10,7 @@ destiné à être hébergé chez OVH. Aucun CMS, aucune dépendance lourde.
 
 - `/` — Accueil (approche, valeurs, appel à l'action)
 - `/qui-suis-je/` — Parcours et valeurs d'Audrey
-- `/prestations/` — Tarifs : bilan comportemental 95 €, séance 60 €, forfait 5 séances 300 €,
-  promenade groupe 35 €, promenade individuelle 45 €
+- `/prestations/` — Tarifs & présentation
 - `/contact/` — Formulaire de contact (handler PHP sécurisé sur OVH)
 - `/mentions-legales/` — Mentions légales / RGPD
 
