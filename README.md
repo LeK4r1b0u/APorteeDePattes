@@ -1,6 +1,6 @@
 # A Portée de Pattes — aporteedepattes.fr
 
-Site vitrine d'**A Portée de Pattes** (Audrey Chansel, éducatrice canine diplômée d'État) :
+Site vitrine d'**A Portée de Pattes**  :
 éducation canine bienveillante par renforcement positif, Hauts-de-Seine (92) et villes limitrophes.
 
 Site **statique sur mesure** développé avec [Astro](https://astro.build) + [Tailwind CSS 4](https://tailwindcss.com),
@@ -9,7 +9,8 @@ destiné à être hébergé chez OVH. Aucun CMS, aucune dépendance lourde.
 ## Pages
 
 - `/` — Accueil (approche, valeurs, appel à l'action)
-- `/qui-suis-je/` — Parcours et valeurs d'Audrey
+- `/qui-suis-je/` — Parcours et valeurs
+
 - `/prestations/` — Tarifs & présentation
 - `/contact/` — Formulaire de contact (handler PHP sécurisé sur OVH)
 - `/mentions-legales/` — Mentions légales / RGPD
